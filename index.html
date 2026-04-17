@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Role Fit: Analyst / HR Tech / MIS</p>
+        <h1>HR Analytics Dashboard</h1>
+        <p class="hero-text">
+          Upload the IBM HR Analytics attrition dataset and explore attrition, headcount, salary patterns,
+          performance relationships, and estimated hiring cohorts in one place.
+        </p>
+      </div>
+
+      <div class="upload-card">
+        <label class="upload-zone" for="csvFile">
+          <input id="csvFile" type="file" accept=".csv">
+          <span class="upload-title">Load Any HR CSV</span>
+          <span class="upload-subtitle">Works best with files containing department, attrition, salary, experience, performance, or hiring fields</span>
+        </label>
+
+        <div class="control-row">
+          <label for="snapshotYear">Snapshot year</label>
+          <input id="snapshotYear" type="number" min="2000" max="2100" value="2026">
+        </div>
+
+        <p class="helper-text" id="statusText">
+          Waiting for an HR dataset upload.
+        </p>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="kpi-grid" id="kpiGrid">
+        <article class="kpi-card">
+          <span class="kpi-label">Employees</span>
+          <strong class="kpi-value">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Attrition Rate</span>
+          <strong class="kpi-value">0%</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Avg Monthly Income</span>
+          <strong class="kpi-value">$0</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Avg Experience</span>
+          <strong class="kpi-value">0 yrs</strong>
+        </article>
+      </section>
+
+      <section class="panel-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-eyebrow">Attrition</p>
+              <h2>Employee Attrition Rate</h2>
+            </div>
+          </div>
+          <div id="attritionBreakdown" class="stacked-list empty-state">
+            Upload an HR CSV to populate this view.
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-eyebrow">Workforce</p>
+              <h2>Department Strength</h2>
+            </div>
+          </div>
+          <div id="departmentStrength" class="bar-list empty-state">
+            Upload an HR CSV to populate this view.
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-eyebrow">Compensation</p>
+              <h2>Salary Analysis</h2>
+            </div>
+          </div>
+          <div id="salaryAnalysis" class="bar-list empty-state">
+            Upload an HR CSV to populate this view.
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-eyebrow">Performance</p>
+              <h2>Experience vs Performance</h2>
+            </div>
+          </div>
+          <div id="experiencePerformance" class="scatter-view empty-state">
+            Upload an HR CSV to populate this view.
+          </div>
+        </article>
+
+        <article class="panel panel-wide">
+          <div class="panel-header">
+            <div>
+            <p class="panel-eyebrow">Hiring Trend</p>
+            <h2>Estimated Hiring Cohorts</h2>
+            </div>
+            <p class="panel-note">
+              If a hire date is present, this chart uses it directly. Otherwise it estimates hire year
+              from tenure and the selected snapshot year.
+            </p>
+          </div>
+          <div id="hiringTrends" class="bar-list empty-state">
+            Upload an HR CSV to populate this view.
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
